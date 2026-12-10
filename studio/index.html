@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Michelangelo Studio — widgets and apps, built in a week</title>
+  <meta name="description" content="We design and ship iOS widgets and apps with on-device AI. One to three weeks, fixed price, source included." />
+  <link rel="canonical" href="https://michelangelo.land/studio/" />
+  <meta property="og:title" content="Michelangelo Studio — widgets and apps, built in a week" />
+  <meta property="og:description" content="iOS widgets and apps with on-device AI. Fixed price, one to three weeks, source included." />
+  <meta property="og:image" content="https://michelangelo.land/studio/assets/05-widget.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/icon.png" />
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --panel: #141416;
+      --line: #242427;
+      --text: #f2efe9;
+      --muted: #9a9791;
+      --accent: #ff8a00;
+      --blue: #4a8fe0;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Geist, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    header.site { padding: 28px 0; }
+    header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-weight: 600; letter-spacing: .02em; }
+    .brand span { color: var(--muted); font-weight: 400; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 20px; }
+    nav a:hover { color: var(--text); }
+    .hero { position: relative; padding: 72px 0 64px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 78%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 78%);
+      pointer-events: none;
+    }
+    .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; position: relative; }
+    h1 { font-size: clamp(40px, 7vw, 76px); line-height: .98; letter-spacing: -.03em; margin: 0 0 22px; position: relative; max-width: 12ch; }
+    .lede { font-size: clamp(17px, 2.1vw, 21px); color: var(--muted); max-width: 46ch; margin: 0 0 34px; position: relative; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; position: relative; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line);
+    }
+    .btn.primary { background: var(--text); color: #0a0a0b; border-color: var(--text); }
+    .btn.primary:hover { opacity: .9; }
+    .btn.ghost:hover { border-color: #3a3a3e; }
+    .proof { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; max-width: 68ch; position: relative; }
+    section { padding: 56px 0; }
+    h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.02em; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 30px; max-width: 60ch; }
+    .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+    .shot { scroll-snap-align: start; }
+    .shot img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); display: block; background: #000; }
+    .shot p { color: var(--muted); font-size: 13px; margin: 10px 2px 0; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; }
+    .card h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.01em; }
+    .price { font-size: 34px; letter-spacing: -.02em; margin: 14px 0 2px; }
+    .price small { font-size: 14px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+    .when { color: var(--accent); font-size: 13px; margin: 0 0 18px; }
+    .card ul { margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14.5px; }
+    .card li { padding: 7px 0; border-top: 1px solid var(--line); }
+    .fine { color: var(--muted); font-size: 13.5px; margin-top: 18px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+    .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .step::before { counter-increment: s; content: counter(s, decimal-leading-zero); color: var(--accent); font-size: 12px; letter-spacing: .14em; }
+    .step h4 { margin: 10px 0 6px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .faq { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin: 10px 0 0; max-width: 68ch; }
+    .contact { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact h2 { margin-bottom: 6px; }
+    .contact p { margin: 0; color: var(--muted); max-width: 46ch; }
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    @media (max-width: 860px) {
+      .grid3, .steps { grid-template-columns: 1fr; }
+      .contact { padding: 28px; }
+    }
+    @media (max-width: 700px) {
+      header.site .wrap { flex-wrap: wrap; }
+      .brand { white-space: nowrap; }
+      nav { width: 100%; margin-top: 12px; }
+      nav a { margin: 0 18px 0 0; font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <div class="brand">Michelangelo <span>Studio</span></div>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Done in a week or three</p>
+        <h1>A widget people keep.</h1>
+        <p class="lede">We design and ship iOS widgets and apps with AI that runs on the device. No backend, no per-request cost, no six-month build.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:sardo@michelangelo.land?subject=Studio%20call">Book a 30-minute call</a>
+          <a class="btn ghost" href="#work">See the work</a>
+        </div>
+        <p class="proof">Measured on 110 held-out intents: 100% valid specs, 100% exact values; the on-device copy passes our gate 100% at about 700 ms. 2,600+ apps generated on the platform. No fake benchmarks.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>Work</h2>
+        <p class="sub">Screens from the Michelangelo app and the widget engine. Everything below is running today.</p>
+        <div class="strip">
+          <div class="shot"><img src="assets/01-home.jpg" alt="Home screen with Explore and a generated app" loading="lazy" /><p>Home — generated apps in Explore</p></div>
+          <div class="shot"><img src="assets/02-create.jpg" alt="Creating an app from a prompt" loading="lazy" /><p>Create — one prompt to an app</p></div>
+          <div class="shot"><img src="assets/03-library.jpg" alt="Library of generated apps" loading="lazy" /><p>Library — every app you kept</p></div>
+          <div class="shot"><img src="assets/04-you.jpg" alt="Profile and community" loading="lazy" /><p>You — profile and community</p></div>
+          <div class="shot"><img src="assets/05-widget.jpg" alt="Michelangelo widget on the iOS home screen" loading="lazy" /><p>Widget — built from live state, on device</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="wrap">
+        <h2>Packages</h2>
+        <p class="sub">Fixed price, written scope, 50% to start and 50% on delivery. Agencies: white-label available.</p>
+        <div class="grid3">
+          <div class="card">
+            <h3>Widget</h3>
+            <div class="price">€900 <small>+ VAT</small></div>
+            <p class="when">1 week</p>
+            <ul>
+              <li>One home or lock screen widget on your content</li>
+              <li>Brand-matched design and copy</li>
+              <li>TestFlight build and source code</li>
+              <li>One revision round</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>App MVP</h3>
+            <div class="price">€2,500 <small>+ VAT</small></div>
+            <p class="when">2–3 weeks</p>
+            <ul>
+              <li>3–5 screens with generated flows</li>
+              <li>Your data, your brand</li>
+              <li>TestFlight build, source, publishing guide</li>
+              <li>Two revision rounds</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Integration</h3>
+            <div class="price">€1,500 <small>+ VAT</small></div>
+            <p class="when">1–2 weeks</p>
+            <ul>
+              <li>Our widget engine inside your product</li>
+              <li>Documented SDK or endpoint</li>
+              <li>Working example and handoff session</li>
+              <li>One revision round</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine">Apple’s Developer Program is €99/year and stays in your name. Need something different? A scoped quote comes back within 24 hours.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <h2>Process</h2>
+        <p class="sub">One call, one scope, one date. You always know what is happening next.</p>
+        <div class="steps">
+          <div class="step"><h4>30-minute call</h4><p>Goal, content, brand, deadline.</p></div>
+          <div class="step"><h4>Written scope</h4><p>Fixed price and date within 24 hours.</p></div>
+          <div class="step"><h4>50% deposit</h4><p>Invoiced, kickoff same week.</p></div>
+          <div class="step"><h4>Build</h4><p>Mid-week demo, you reply within 24 hours.</p></div>
+          <div class="step"><h4>Delivery</h4><p>TestFlight build, source, one revision.</p></div>
+          <div class="step"><h4>Handoff</h4><p>Final balance, walkthrough, maintenance optional.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details><summary>Do I need a backend?</summary><p>No. The AI runs on the device, so there is no server bill and nothing to keep online.</p></details>
+          <details><summary>Can I update it myself?</summary><p>Yes. You get the source code and a short guide; maintenance is an optional add-on.</p></details>
+          <details><summary>Who publishes to the App Store?</summary><p>You do, under your own Apple Developer account (€99/year). We prepare the build and the listing, and walk you through submission.</p></details>
+          <details><summary>What if I don’t like the result?</summary><p>One revision round is included in every package. Beyond that we scope it in writing before doing the work.</p></details>
+          <details><summary>Do you work with agencies?</summary><p>Yes. White-label production for design studios, web agencies and freelance iOS developers: your brand, your client, our engine.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Start with a call.</h2>
+            <p>Tell us what you want on the home screen. You get a scope and a date within 24 hours, Monday to Friday. Two slots open this month. Parla italiano? Scrivici in italiano, rispondiamo lo stesso giorno.</p>
+          </div>
+          <a class="btn primary" href="mailto:sardo@michelangelo.land?subject=Studio%20call">Email the studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>Michelangelo · <a href="https://michelangelo.land">michelangelo.land</a></div>
+      <div>
+        <a href="https://michelangelo.land/privacy">Privacy</a> ·
+        <a href="https://x.com/michelangelo_os">X</a> ·
+        <a href="https://www.linkedin.com/company/michelangelo-land">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
